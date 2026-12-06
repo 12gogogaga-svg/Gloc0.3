@@ -11,6 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Fetch idevice library from Locus
+        run: |
+          git clone --depth 1 https://github.com/ChrisMack32/Locus.git /tmp/locus
+          mkdir -p Vendor
+          cp -R /tmp/locus/Vendor/idevice Vendor/idevice
+          ls -la Vendor/idevice
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
